@@ -40,6 +40,7 @@ export default defineConfig({
 	],
 	build: {
 		target: "es6",
+		minify: false,
 		rollupOptions: {
 			output: {
 				manualChunks: (id) => {
