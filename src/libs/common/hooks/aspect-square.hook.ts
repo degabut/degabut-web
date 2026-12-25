@@ -3,7 +3,7 @@ import { DelayUtil } from "../utils";
 
 export const useAspectSquare = (el: Accessor<HTMLElement>) => {
 	const [size, setSize] = createSignal(0);
-	let observer: ResizeObserver;
+	let observer: ResizeObserver | undefined;
 
 	createEffect(
 		on(el, (el) => {
@@ -16,7 +16,7 @@ export const useAspectSquare = (el: Accessor<HTMLElement>) => {
 		})
 	);
 
-	onCleanup(() => observer.disconnect());
+	onCleanup(() => observer?.disconnect());
 
 	const onResize = DelayUtil.throttle((el: HTMLElement) => {
 		const rect = el.getBoundingClientRect();
