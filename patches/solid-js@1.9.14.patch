@@ -1,0 +1,52 @@
+diff --git a/dist/dev.cjs b/dist/dev.cjs
+index d8bfe446859c4d864413354c2e1aee4177440d71..efdcaf5193d719bcc1ca4ea082191f38352e9fa1 100644
+--- a/dist/dev.cjs
++++ b/dist/dev.cjs
+@@ -275,7 +275,7 @@ function createMemo(fn, value, options) {
+   return readSignal.bind(c);
+ }
+ function isPromise(v) {
+-  return v && typeof v === "object" && "then" in v;
++  return v && typeof v === "object" && typeof v.then === "function";
+ }
+ function createResource(pSource, pFetcher, pOptions) {
+   let source;
+diff --git a/dist/dev.js b/dist/dev.js
+index f64de05fd27d27676c5da0de5395a8b824c6997c..f1c409777785b142828114d245c3b01617ff6e9c 100644
+--- a/dist/dev.js
++++ b/dist/dev.js
+@@ -273,7 +273,7 @@ function createMemo(fn, value, options) {
+   return readSignal.bind(c);
+ }
+ function isPromise(v) {
+-  return v && typeof v === "object" && "then" in v;
++  return v && typeof v === "object" && typeof v.then === "function";
+ }
+ function createResource(pSource, pFetcher, pOptions) {
+   let source;
+diff --git a/dist/solid.cjs b/dist/solid.cjs
+index 03b3cf2ba224fc34082c264359e3353014aa1278..b8a3c992f01dd35aa50c2e3690747ee507ba95d2 100644
+--- a/dist/solid.cjs
++++ b/dist/solid.cjs
+@@ -256,7 +256,7 @@ function createMemo(fn, value, options) {
+   return readSignal.bind(c);
+ }
+ function isPromise(v) {
+-  return v && typeof v === "object" && "then" in v;
++  return v && typeof v === "object" && typeof v.then === "function";
+ }
+ function createResource(pSource, pFetcher, pOptions) {
+   let source;
+diff --git a/dist/solid.js b/dist/solid.js
+index 29bbf671e35b317a0fd0f37314dbe6066d79265e..86a0b0e37937304faf8cd636384a04c10047c068 100644
+--- a/dist/solid.js
++++ b/dist/solid.js
+@@ -254,7 +254,7 @@ function createMemo(fn, value, options) {
+   return readSignal.bind(c);
+ }
+ function isPromise(v) {
+-  return v && typeof v === "object" && "then" in v;
++  return v && typeof v === "object" && typeof v.then === "function";
+ }
+ function createResource(pSource, pFetcher, pOptions) {
+   let source;
